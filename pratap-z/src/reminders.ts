@@ -1,0 +1,6 @@
+import * as Notifications from "expo-notifications";
+import * as Device from "expo-device";
+import { Platform } from "react-native";
+Notifications.setNotificationHandler({handleNotification:async()=>({shouldShowAlert:true,shouldPlaySound:false,shouldSetBadge:false,shouldShowBanner:true,shouldShowList:true})});
+export async function configureNotifications(){if(!Device.isDevice)return false;let p=await Notifications.getPermissionsAsync();if(p.status!=="granted")p=await Notifications.requestPermissionsAsync();if(Platform.OS==="android")await Notifications.setNotificationChannelAsync("daily-checkin",{name:"Daily check-ins",importance:Notifications.AndroidImportance.DEFAULT,vibrationPattern:[0,180,120,180],lightColor:"#9ED5B8",lockscreenVisibility:Notifications.AndroidNotificationVisibility.PUBLIC});return p.status==="granted";}
+export async function scheduleDailyCheckIn(){await Notifications.cancelScheduledNotificationAsync("pratap-z-morning").catch(()=>{});return Notifications.scheduleNotificationAsync({identifier:"pratap-z-morning",content:{title:"PRATAP Z · Good morning",body:"Start your day with a quick essentials check-in.",data:{screen:"today"}},trigger:{type:Notifications.SchedulableTriggerInputTypes.DAILY,hour:7,minute:30,channelId:"daily-checkin"}});}
