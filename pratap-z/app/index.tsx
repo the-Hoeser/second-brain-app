@@ -5,6 +5,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import * as Haptics from "expo-haptics";
 import { useSQLiteContext } from "expo-sqlite";
 import { todayKey, getTodayHabits, toggleCompletion, HabitWithStatus } from "../src/habits";
+import { Link } from "expo-router";
 
 const C = {
   bg: "#0B100F", panel: "rgba(255,255,255,0.065)", border: "rgba(255,255,255,0.10)",
@@ -70,6 +71,7 @@ export default function TodayScreen() {
             </Pressable>)}
           </View>;
         })}
+        <View style={s.nav}>{[["Habits","/habits"],["Calendar","/calendar"],["Analytics","/analytics"],["Settings","/settings"]].map(([label,path])=><Link key={path} href={path as any} style={s.navItem}>{label}</Link>)}</View>
         <Text style={s.footer}>Your data stays on this device.</Text>
       </ScrollView>
     </SafeAreaView>
@@ -104,5 +106,5 @@ const s = StyleSheet.create({
   habitName:{color:C.text,fontSize:14,fontWeight:"600"},
   completed:{color:"#A6B8AE",textDecorationLine:"line-through"},
   habitMeta:{fontSize:10,marginTop:5},
-  footer:{textAlign:"center",color:"#66756D",fontSize:10,marginTop:10}
+  nav:{flexDirection:"row",flexWrap:"wrap",gap:8,marginTop:8}, navItem:{color:C.green,borderColor:C.border,borderWidth:1,borderRadius:14,paddingHorizontal:13,paddingVertical:11,overflow:"hidden"}, footer:{textAlign:"center",color:"#66756D",fontSize:10,marginTop:10}
 });
