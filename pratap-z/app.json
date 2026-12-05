@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "PRATAP Z",
+    "slug": "pratap-z",
+    "version": "1.0.0",
+    "scheme": "pratapz",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      ["expo-notifications", { "icon": "./assets/notification-icon.png", "color": "#91B7A5" }]
+    ],
+    "android": {
+      "package": "com.pratapz.daily",
+      "versionCode": 1,
+      "permissions": ["POST_NOTIFICATIONS", "RECEIVE_BOOT_COMPLETED", "VIBRATE"]
+    }
+  }
+}
