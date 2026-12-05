@@ -37,3 +37,7 @@ The app must not bypass Android security restrictions. Full-screen intents are t
 
 ## Status
 Initial repository scaffold. Native Android functionality and production APK signing remain to be implemented and tested.
+
+
+## Build pipeline
+A root-level GitHub Actions workflow builds a debug APK on pushes to this project and uploads it as the `pratap-z-debug-apk` artifact.
